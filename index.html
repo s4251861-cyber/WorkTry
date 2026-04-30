@@ -1,0 +1,81 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3x3 Image Grid with Sound</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+  }
+
+  /* 3x3 grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    gap: 20px;
+    justify-content: center;
+  }
+
+  /* images */
+  .click-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .click-img:active {
+    transform: scale(0.95);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+
+  <img src="img/1.png" data-alt="img/2.png" data-audio="sound/book1.mp3" class="click-img">
+  <img src="img/3.png" data-alt="img/6.png" data-audio="sound/handle1.mp3" class="click-img">
+  <img src="img/4.png" data-alt="img/5.png" data-audio="sound/book1.mp3" class="click-img">
+
+  <img src="img/7.png" data-alt="img/8.png" data-audio="sound/book1.mp3" class="click-img">
+  <img src="img/9.png" data-alt="img/16.png" data-audio="sound/handle1.mp3" class="click-img">
+  <img src="img/11.png" data-alt="img/12.png" data-audio="sound/book1.mp3" class="click-img">
+
+  <img src="img/10.png" data-alt="img/13.png" data-audio="sound/book1.mp3" class="click-img">
+  <img src="img/15.png" data-alt="img/14.png" data-audio="sound/handle1.mp3" class="click-img">
+  <img src="img/17.png" data-alt="img/18.png" data-audio="sound/book1.mp3" class="click-img">
+
+</div>
+
+<script>
+let currentAudio = null;
+
+document.querySelectorAll(".click-img").forEach(img => {
+  img.addEventListener("click", function () {
+
+    // swap image
+    const temp = this.src;
+    this.src = this.dataset.alt;
+    this.dataset.alt = temp;
+
+    // play sound
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
+
+    const audio = new Audio(this.dataset.audio);
+    audio.play();
+    currentAudio = audio;
+  });
+});
+</script>
+
+</body>
+</html>
